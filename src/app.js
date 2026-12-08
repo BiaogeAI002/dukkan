@@ -665,19 +665,23 @@ function createApp({ dataDir, setupCode, demo = null, quiet = false, branding = 
     res.type('html').send(renderReceipt({ settings: store.settings, order, lang: store.settings.lang }));
   });
 
+  // Localized error page shared by the 404 catch-all and the 500 handler.
+  const errorPage = (lang, t, message, back) =>
+    `<!doctype html><html lang="${lang}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${message}</title></head>` +
+    `<body style="font-family:system-ui,sans-serif;max-width:32rem;margin:10vh auto;padding:0 1rem;text-align:center"><h1 style="font-size:1.4rem">${message}</h1>` +
+    `<p><a href="${back.href}">${back.label}</a></p></body></html>`;
+  const backFor = (req, lang, t) => {
+    const adminArea = req.path === '/admin' || req.path.startsWith('/admin/');
+    return adminArea ? { href: '/admin', label: adminStrings(lang).home } : { href: '/', label: t.backToMenu };
+  };
+
   // Unknown paths answer in the visitor's language: API paths get JSON, pages get a
   // short message with a link back to the storefront or the admin.
   app.use((req, res) => {
     const lang = pickLang(req);
     const t = strings(lang);
     if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'not_found', message: t.notFound });
-    const adminArea = req.path === '/admin' || req.path.startsWith('/admin/');
-    const back = adminArea ? { href: '/admin', label: adminStrings(lang).home } : { href: '/', label: t.backToMenu };
-    res.status(404).type('html').send(
-      `<!doctype html><html lang="${lang}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${t.notFound}</title></head>` +
-        `<body style="font-family:system-ui,sans-serif;max-width:32rem;margin:10vh auto;padding:0 1rem;text-align:center"><h1 style="font-size:1.4rem">${t.notFound}</h1>` +
-        `<p><a href="${back.href}">${back.label}</a></p></body></html>`
-    );
+    res.status(404).type('html').send(errorPage(lang, t, t.notFound, backFor(req, lang, t)));
   });
 
   // eslint-disable-next-line no-unused-vars
@@ -686,7 +690,10 @@ function createApp({ dataDir, setupCode, demo = null, quiet = false, branding = 
     if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'invalid_json' });
     console.error(err);
     notify.alertError(store, 'Dukkan', err);
-    res.status(500).json({ error: 'server_error' });
+    const lang = pickLang(req);
+    const t = strings(lang);
+    if (req.path.startsWith('/api/')) return res.status(500).json({ error: 'server_error', message: t.serverError });
+    res.status(500).type('html').send(errorPage(lang, t, t.serverError, backFor(req, lang, t)));
   });
 
   if (!demo) backup.schedule(store, { snapshot, mailer, alert: (text) => notify.alertOwner(store, text), appName: 'Dukkan' });

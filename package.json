@@ -1,7 +1,7 @@
 {
   "name": "dukkan",
   "version": "1.5.0",
-  "description": "Your own WhatsApp ordering store in 2 minutes. Self-hosted menu & catalog with QR codes, 8 languages, discount codes, opening hours, zero commissions.",
+  "description": "Your own WhatsApp ordering store in 2 minutes. Self-hosted menu & catalog with QR codes, 9 languages, discount codes, opening hours, zero commissions.",
   "main": "server.js",
   "license": "MIT",
   "author": "mashraf1997",

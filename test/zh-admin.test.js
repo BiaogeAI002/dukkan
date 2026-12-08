@@ -58,6 +58,37 @@ test('zh-CN locale is complete and actually translated', () => {
   for (const k of ['logo', 'cxIntegrationIds', 'cxPublicKey', 'cxPhoneNumberId', 'cxAccessToken']) {
     assert.notEqual(zh.admin[k], en.admin[k], `admin.${k} is translated`);
   }
+  assert.equal(zh.admin.stepLogo, '上传您的标志', 'quick-start uses the same 标志 term as the design page');
+});
+
+// Technical proper nouns allowed to stay in Latin script — see docs/i18n-zh-whitelist.md.
+const ZH_LATIN_WHITELIST = new Set([
+  // brands and platforms
+  'whatsapp', 'telegram', 'botfather', 'newbot', 'start', 'meta', 'business', 'system', 'users', 'manager', 'message', 'templates',
+  'stripe', 'developers', 'api', 'keys', 'checkout.session.completed', 'sk_live_', 'sk_test_',
+  'paymob', 'settings', 'payment', 'integrations', 'integration',
+  'google', 'excel', 'instagram', 'tiktok', 'hostinger', 'iphone', 'dukkan', 'welcome10',
+  'smtp', 'hmac', 'url', 'csv', 'cloud', 'egp', 'sar', 'usd',
+  // connection-page field names and literals
+  'token', 'id', 'phone', 'number', 'access', 'public', 'key', 'secret', 'webhook', 'code', 'setup', 'setup_code',
+  'developers.facebook.com',
+]);
+
+test('zh-CN only keeps English for whitelisted technical terms', () => {
+  const zh = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'locales', 'zh-CN.json'), 'utf8'));
+  const tokens = new Set();
+  for (const section of ['store', 'admin']) {
+    for (const value of Object.values(zh[section])) {
+      const text = value.replace(/\{\{[^{}]*\}\}/g, ' ').replace(/\{[^{}]*\}/g, ' ');
+      for (const m of text.match(/[A-Za-z][A-Za-z0-9_./:@%+-]*/g) || []) tokens.add(m.toLowerCase());
+    }
+  }
+  const unexpected = [...tokens].filter((t) => !ZH_LATIN_WHITELIST.has(t)).sort();
+  assert.deepEqual(unexpected, [], `Latin terms outside the whitelist: ${unexpected.join(', ')}`);
+  // The connection-page terms the gate named must stay whitelisted.
+  for (const term of ['token', 'integration', 'id', 'phone', 'number', 'access', 'public', 'key']) {
+    assert.ok(ZH_LATIN_WHITELIST.has(term), `whitelist covers ${term}`);
+  }
 });
 
 test('zh-CN is offered to the admin and the storefront', async () => {
@@ -124,4 +155,36 @@ test('WhatsApp default templates include Chinese samples', async () => {
     assert.match(kind.sample['zh-CN'], /你好/);
   }
   assert.doesNotMatch(JSON.stringify(w.json.kinds.map((k) => k.sample['zh-CN'])), /Hi \{\{1\}\}/);
+});
+
+test('500 errors are localized', async () => {
+  // A throwing branding hook makes every page/API render fail after setup, so the
+  // error handler is exercised exactly like a real server error.
+  const dir2 = fs.mkdtempSync(path.join(os.tmpdir(), 'dukkan-zh-500-'));
+  const app = createApp({ dataDir: dir2, setupCode: 'ZH-500', quiet: true, branding: () => { throw new Error('boom'); } });
+  const srv = await new Promise((r) => { const x = app.listen(0, '127.0.0.1', () => r(x)); });
+  const b = `http://127.0.0.1:${srv.address().port}`;
+  const origError = console.error;
+  console.error = () => {};
+  try {
+    const setup = await fetch(`${b}/api/setup`, {
+      method: 'POST', headers: H, redirect: 'manual',
+      body: JSON.stringify({ setupCode: 'ZH-500', name: '中文店', whatsapp: '15550001111', currency: 'CNY', lang: 'zh-CN', password: 'supersecret' }),
+    });
+    assert.equal(setup.status, 200);
+    const page = await fetch(`${b}/?lang=zh-CN`, { redirect: 'manual' });
+    assert.equal(page.status, 500);
+    const html = await page.text();
+    assert.match(html, /服务器出错了/);
+    assert.match(html, /href="\/"/);
+    const api = await fetch(`${b}/api/state?lang=zh-CN`, { headers: H });
+    assert.equal(api.status, 500);
+    const json = await api.json();
+    assert.equal(json.error, 'server_error');
+    assert.equal(json.message, '服务器出错了，请稍后重试。');
+  } finally {
+    console.error = origError;
+    srv.close();
+    fs.rmSync(dir2, { recursive: true, force: true });
+  }
 });

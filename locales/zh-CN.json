@@ -81,7 +81,8 @@
     "paidTitle": "已收到付款——谢谢！",
     "payConfirming": "正在确认您的付款…",
     "msgPaidOnline": "在线已付——订单",
-    "notFound": "页面不存在"
+    "notFound": "页面不存在",
+    "serverError": "服务器出错了，请稍后重试。"
   },
   "admin": {
     "save": "保存",
@@ -146,7 +147,7 @@
     "getStarted": "快速上手",
     "stepWhatsapp": "添加您的 WhatsApp 号码",
     "stepProducts": "添加您的商品",
-    "stepLogo": "上传您的 Logo",
+    "stepLogo": "上传您的标志",
     "stepShare": "打印二维码并分享链接",
     "all": "全部",
     "st_new": "新订单",

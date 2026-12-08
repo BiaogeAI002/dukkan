@@ -81,7 +81,8 @@
     "paidTitle": "Pago recibido. ¡Gracias!",
     "payConfirming": "Estamos confirmando tu pago…",
     "msgPaidOnline": "Pagado en línea — pedido",
-    "notFound": "Página no encontrada"
+    "notFound": "Página no encontrada",
+    "serverError": "Algo salió mal de nuestro lado. Inténtalo de nuevo."
   },
   "admin": {
     "save": "Guardar",

@@ -129,7 +129,8 @@
     try {
       s = await api('GET', '/api/state');
     } catch {
-      app.innerHTML = `<div class="auth"><div class="auth-card"><p class="error">Error</p></div></div>`;
+      await setLang(lang || 'en').catch(() => {});
+      app.innerHTML = `<div class="auth"><div class="auth-card"><p class="error">${esc(T('error'))}</p></div></div>`;
       return;
     }
     demo = s.demo;

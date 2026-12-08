@@ -5,7 +5,7 @@
 # Dukkan · دكّان
 
 **Your own WhatsApp ordering store & QR menu — live in 2 minutes.**
-Self-hosted. Zero commissions. 8 languages out of the box.
+Self-hosted. Zero commissions. 9 languages out of the box.
 
 [![Deploy on Hostinger](https://assets.hostinger.com/vps/deploy.svg)](https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/mashraf1997/dukkan/main/docker-compose.yml&REFERRALCODE=YOUR_REFERRAL_CODE)
 
@@ -41,7 +41,7 @@ No app to install for customers. No commission per order. Your data stays on you
 
 **For customers**
 - ⚡ Fast, mobile-first menu (server-rendered, no framework, works on cheap phones)
-- 🌍 **8 languages** — English, العربية (RTL), Español, Português, Français, Türkçe, Bahasa Indonesia, हिन्दी — switchable from the menu
+- 🌍 **9 languages** — English, العربية (RTL), Español, Português, Français, Türkçe, Bahasa Indonesia, हिन्दी, 简体中文 — switchable from the menu
 - 🔎 Instant search and sticky category tabs
 - 🧺 Cart with sizes / options (e.g. Small · Medium · Large, each with its own price)
 - 🚚 Delivery (with **delivery areas** and per-area fees), 🛍️ pickup or 🍽️ **dine-in with table number** (from the table's QR code)

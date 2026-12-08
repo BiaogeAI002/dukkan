@@ -81,7 +81,8 @@
     "paidTitle": "Pembayaran diterima — terima kasih!",
     "payConfirming": "Kami sedang mengonfirmasi pembayaranmu…",
     "msgPaidOnline": "Dibayar online — pesanan",
-    "notFound": "Halaman tidak ditemukan"
+    "notFound": "Halaman tidak ditemukan",
+    "serverError": "Terjadi kesalahan di sisi kami. Silakan coba lagi."
   },
   "admin": {
     "save": "Simpan",

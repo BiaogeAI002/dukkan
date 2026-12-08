@@ -81,7 +81,8 @@
     "paidTitle": "Paiement reçu — merci !",
     "payConfirming": "Nous confirmons votre paiement…",
     "msgPaidOnline": "Payé en ligne — commande",
-    "notFound": "Page introuvable"
+    "notFound": "Page introuvable",
+    "serverError": "Une erreur est survenue de notre côté. Veuillez réessayer."
   },
   "admin": {
     "save": "Enregistrer",

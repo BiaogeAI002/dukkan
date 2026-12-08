@@ -81,7 +81,8 @@
     "paidTitle": "Ödeme alındı — teşekkürler!",
     "payConfirming": "Ödemeni onaylıyoruz…",
     "msgPaidOnline": "Online ödendi — sipariş",
-    "notFound": "Sayfa bulunamadı"
+    "notFound": "Sayfa bulunamadı",
+    "serverError": "Bizim tarafımızda bir sorun oluştu. Lütfen tekrar deneyin."
   },
   "admin": {
     "save": "Kaydet",

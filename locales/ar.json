@@ -81,7 +81,8 @@
     "paidTitle": "الدفع وصل — شكرًا!",
     "payConfirming": "بنأكد الدفع…",
     "msgPaidOnline": "اتدفع أونلاين — طلب",
-    "notFound": "الصفحة غير موجودة"
+    "notFound": "الصفحة غير موجودة",
+    "serverError": "حصلت مشكلة من عندنا، جرّب تاني."
   },
   "admin": {
     "save": "حفظ",
