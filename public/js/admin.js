@@ -151,7 +151,7 @@
   const langOptions = (selected) =>
     LANGUAGES.map((l) => `<option value="${esc(l.code)}" ${l.code === selected ? 'selected' : ''}>${esc(l.name)}</option>`).join('');
 
-  const CURRENCY_GUESS = { ar: 'EGP', en: 'USD', es: 'MXN', pt: 'BRL', fr: 'EUR', tr: 'TRY', id: 'IDR', hi: 'INR' };
+  const CURRENCY_GUESS = { ar: 'EGP', en: 'USD', es: 'MXN', pt: 'BRL', fr: 'EUR', tr: 'TRY', id: 'IDR', hi: 'INR', 'zh-CN': 'CNY' };
   const browserTimezone = () => {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; }
   };
@@ -184,7 +184,7 @@
           <label class="field"><span>${esc(T('currency'))}</span><input name="currency" list="currencies" value="${CURRENCY_GUESS[lang] || 'USD'}" maxlength="12"></label>
           <label class="field"><span>${esc(T('defaultLang'))}</span><select name="lang">${langOptions(lang)}</select></label>
         </div>
-        <datalist id="currencies">${['EGP', 'SAR', 'AED', 'KWD', 'QAR', 'BHD', 'OMR', 'JOD', 'MAD', 'TND', 'DZD', 'IQD', 'LBP', 'USD', 'EUR', 'GBP', 'TRY', 'INR', 'PKR', 'IDR', 'BRL', 'MXN', 'COP', 'ARS', 'CLP', 'PEN', 'XOF', 'NGN', 'PHP', 'MYR', '$', '€', '£', '₹', 'R$', 'ج.م', 'ر.س', 'د.إ'].map((c) => `<option value="${c}">`).join('')}</datalist>
+        <datalist id="currencies">${['EGP', 'SAR', 'AED', 'KWD', 'QAR', 'BHD', 'OMR', 'JOD', 'MAD', 'TND', 'DZD', 'IQD', 'LBP', 'USD', 'EUR', 'GBP', 'TRY', 'INR', 'PKR', 'IDR', 'CNY', 'BRL', 'MXN', 'COP', 'ARS', 'CLP', 'PEN', 'XOF', 'NGN', 'PHP', 'MYR', '$', '€', '£', '₹', 'R$', 'ج.م', 'ر.س', 'د.إ'].map((c) => `<option value="${c}">`).join('')}</datalist>
         <label class="field"><span>${esc(T('password'))}</span><input name="password" type="password" required minlength="8" autocomplete="new-password"><small>${esc(T('passwordHint'))}</small></label>
         ${sw('sample', true, `${esc(T('sampleMenu'))} <small class="muted">— ${esc(T('sampleHint'))}</small>`)}
         <button class="btn block" type="submit">${esc(T('openShop'))}</button>
