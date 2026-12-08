@@ -18,6 +18,9 @@
     LANGUAGES = data.languages;
     lang = LANGUAGES.some((l) => l.code === next) ? next : 'en';
     try { localStorage.setItem(LANG_KEY, lang); } catch { /* ignore */ }
+    // Remember the choice in a cookie too, so the server can render the next first
+    // paint in this language before this script runs.
+    try { document.cookie = `dk_admin_lang=${encodeURIComponent(lang)}; Path=/; Max-Age=31536000; SameSite=Lax`; } catch { /* ignore */ }
     document.documentElement.lang = lang;
     document.documentElement.dir = T('dir');
   }

@@ -400,6 +400,7 @@
     "paidOnline": "Paid online",
     "wa_confirmed": "Order confirmed",
     "wa_ready": "Order ready",
-    "language": "Language"
+    "language": "Language",
+    "adminTitle": "Dukkan Admin"
   }
 }

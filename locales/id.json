@@ -400,6 +400,7 @@
     "paidOnline": "Dibayar online",
     "wa_confirmed": "Pesanan dikonfirmasi",
     "wa_ready": "Pesanan siap",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "adminTitle": "Admin Dukkan"
   }
 }

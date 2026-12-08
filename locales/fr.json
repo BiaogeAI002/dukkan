@@ -400,6 +400,7 @@
     "paidOnline": "Payé en ligne",
     "wa_confirmed": "Commande confirmée",
     "wa_ready": "Commande prête",
-    "language": "Langue"
+    "language": "Langue",
+    "adminTitle": "Administration Dukkan"
   }
 }

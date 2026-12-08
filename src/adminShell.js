@@ -1,10 +1,16 @@
-<!doctype html>
-<html lang="zh-CN" dir="ltr">
+'use strict';
+
+// First-paint shell for /admin. The server fills lang/dir/title so the page opens in
+// the shop's language (or the admin's saved language cookie) before admin.js runs;
+// admin.js then re-applies the admin's own choice from localStorage.
+function adminShell({ lang, dir, title }) {
+  return `<!doctype html>
+<html lang="${lang}" dir="${dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Dukkan 后台管理</title>
+<title>${title}</title>
 <link rel="icon" href="/img/icon.svg">
 <link rel="manifest" href="/admin.webmanifest">
 <link rel="apple-touch-icon" href="/img/icon-192.png">
@@ -21,3 +27,7 @@
 <script src="/js/admin.js?v=1.5.0"></script>
 </body>
 </html>
+`;
+}
+
+module.exports = { adminShell };

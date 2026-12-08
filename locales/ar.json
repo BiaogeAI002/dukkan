@@ -400,6 +400,7 @@
     "paidOnline": "مدفوع أونلاين",
     "wa_confirmed": "تأكيد الطلب",
     "wa_ready": "الطلب جاهز",
-    "language": "اللغة"
+    "language": "اللغة",
+    "adminTitle": "لوحة تحكم Dukkan"
   }
 }

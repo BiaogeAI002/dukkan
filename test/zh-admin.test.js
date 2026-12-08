@@ -115,6 +115,49 @@ test('admin first paint is Chinese, not Arabic', async () => {
   const js = fs.readFileSync(path.join(__dirname, '..', 'public', 'js', 'admin.js'), 'utf8');
   assert.match(js, /aria-label="\$\{esc\(T\('language'\)\)\}"/, 'language select label is localized');
   assert.match(js, /lang === 'zh-CN' \? 'zh_CN'/, 'WhatsApp template language defaults to zh_CN');
+  assert.match(js, /dk_admin_lang=\$\{encodeURIComponent\(lang\)\}/, 'admin language cookie is written');
+});
+
+async function freshApp(lang) {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'dukkan-lang-'));
+  const app = createApp({ dataDir: d, setupCode: 'X', quiet: true });
+  app.locals.store.updateSettings({ lang });
+  const srv = await new Promise((r) => { const x = app.listen(0, '127.0.0.1', () => r(x)); });
+  return {
+    base: `http://127.0.0.1:${srv.address().port}`,
+    close() { srv.close(); fs.rmSync(d, { recursive: true, force: true }); },
+  };
+}
+
+test('admin first paint follows the shop default language', async () => {
+  const ar = await freshApp('ar');
+  try {
+    const html = await (await fetch(`${ar.base}/admin`)).text();
+    assert.match(html, /<html lang="ar" dir="rtl">/);
+    assert.match(html, /<title>لوحة تحكم Dukkan<\/title>/);
+  } finally {
+    ar.close();
+  }
+  const en = await freshApp('en');
+  try {
+    const html = await (await fetch(`${en.base}/admin`)).text();
+    assert.match(html, /<html lang="en" dir="ltr">/);
+    assert.match(html, /<title>Dukkan Admin<\/title>/);
+  } finally {
+    en.close();
+  }
+});
+
+test('admin first paint honors the admin language cookie', async () => {
+  const get = (cookie) => fetch(`${base}/admin`, { headers: cookie ? { Cookie: cookie } : {} }).then((r) => r.text());
+  const ar = await get('dk_admin_lang=ar');
+  assert.match(ar, /<html lang="ar" dir="rtl">/);
+  assert.match(ar, /<title>لوحة تحكم Dukkan<\/title>/);
+  const en = await get('dk_admin_lang=en');
+  assert.match(en, /<html lang="en" dir="ltr">/);
+  assert.match(en, /<title>Dukkan Admin<\/title>/);
+  const bad = await get('dk_admin_lang=xx');
+  assert.match(bad, /<html lang="zh-CN" dir="ltr">/, 'invalid cookie falls back to the shop default');
 });
 
 test('404 pages are localized and keep a way back', async () => {

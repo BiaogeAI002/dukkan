@@ -400,6 +400,7 @@
     "paidOnline": "在线已付",
     "wa_confirmed": "订单已确认",
     "wa_ready": "订单已备好",
-    "language": "语言"
+    "language": "语言",
+    "adminTitle": "Dukkan 后台管理"
   }
 }

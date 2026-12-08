@@ -400,6 +400,7 @@
     "paidOnline": "Pagado en línea",
     "wa_confirmed": "Pedido confirmado",
     "wa_ready": "Pedido listo",
-    "language": "Idioma"
+    "language": "Idioma",
+    "adminTitle": "Panel de Dukkan"
   }
 }

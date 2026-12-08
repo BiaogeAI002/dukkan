@@ -400,6 +400,7 @@
     "paidOnline": "Online ödendi",
     "wa_confirmed": "Sipariş onaylandı",
     "wa_ready": "Sipariş hazır",
-    "language": "Dil"
+    "language": "Dil",
+    "adminTitle": "Dukkan Yönetimi"
   }
 }

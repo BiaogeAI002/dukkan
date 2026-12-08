@@ -400,6 +400,7 @@
     "paidOnline": "ऑनलाइन भुगतान",
     "wa_confirmed": "ऑर्डर कन्फ़र्म",
     "wa_ready": "ऑर्डर तैयार",
-    "language": "भाषा"
+    "language": "भाषा",
+    "adminTitle": "Dukkan एडमिन"
   }
 }

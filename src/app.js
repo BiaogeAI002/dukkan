@@ -10,6 +10,7 @@ const { Store, defaultSettings, localDate } = require('./store');
 const auth = require('./auth');
 const { LANGS, LANGUAGES, adminStrings } = require('./i18n');
 const { loadSample } = require('./sample');
+const { adminShell } = require('./adminShell');
 const { cleanSchedule, nextOpeningLabel, isOpen } = require('./schedule');
 const { productsFromCsv, productsToCsv, templateCsv } = require('./csv');
 const { resetDemo } = require('./demo');
@@ -201,6 +202,13 @@ function createApp({ dataDir, setupCode, demo = null, quiet = false, branding = 
   const baseUrl = (req) => `${req.protocol}://${req.get('host')}/`;
   const isSecure = (req) => req.secure;
   const pickLang = (req) => (LANGS.includes(req.query.lang) ? req.query.lang : store.settings.lang);
+  // First-paint language for /admin: the admin's saved language cookie, else the shop default.
+  const adminLang = (req) => {
+    const m = (req.headers.cookie || '').match(/(?:^|;\s*)dk_admin_lang=([^;]+)/);
+    let lang = '';
+    if (m) { try { lang = decodeURIComponent(m[1]); } catch { lang = ''; } }
+    return LANGS.includes(lang) ? lang : store.settings.lang;
+  };
 
   // ---------- integrations ----------
   const rememberBase = (req) => {
@@ -315,7 +323,11 @@ function createApp({ dataDir, setupCode, demo = null, quiet = false, branding = 
     res.type('application/manifest+json').send(JSON.stringify(renderManifest(store.settings)));
   });
 
-  app.get('/admin', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'admin.html')));
+  app.get('/admin', (req, res) => {
+    const lang = adminLang(req);
+    const meta = LANGUAGES.find((l) => l.code === lang) || { dir: 'ltr' };
+    res.type('html').send(adminShell({ lang, dir: meta.dir, title: adminStrings(lang).adminTitle }));
+  });
 
   // ---------- public API ----------
   const api = express.Router();
