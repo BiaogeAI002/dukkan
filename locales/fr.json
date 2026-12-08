@@ -80,7 +80,8 @@
     "payFailed": "Impossible d’ouvrir la page de paiement. Réessayez.",
     "paidTitle": "Paiement reçu — merci !",
     "payConfirming": "Nous confirmons votre paiement…",
-    "msgPaidOnline": "Payé en ligne — commande"
+    "msgPaidOnline": "Payé en ligne — commande",
+    "notFound": "Page introuvable"
   },
   "admin": {
     "save": "Enregistrer",
@@ -397,6 +398,7 @@
     "cxAutoSent": "Envoyé automatiquement sur WhatsApp ✓",
     "paidOnline": "Payé en ligne",
     "wa_confirmed": "Commande confirmée",
-    "wa_ready": "Commande prête"
+    "wa_ready": "Commande prête",
+    "language": "Langue"
   }
 }

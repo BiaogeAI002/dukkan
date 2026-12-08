@@ -171,6 +171,25 @@ const TEXT = {
       water: ['पानी', ''],
     },
   },
+  'zh-CN': {
+    factor: 7, step: 0.5,
+    tagline: '每天现烘咖啡与新鲜烘焙 ☕',
+    about: '小店大心意。我们自家烘焙咖啡豆，每天早晨现烤面包。',
+    hours: '每天 8:00 – 24:00',
+    categories: ['咖啡', '烘焙', '冷饮'],
+    sizes: { single: '单份', double: '双份', regular: '中杯', large: '大杯' },
+    items: {
+      espresso: ['意式浓缩', '自家烘焙的埃塞俄比亚咖啡豆。'],
+      latte: ['拿铁', '浓缩咖啡配丝滑蒸奶。'],
+      spanish: ['西班牙拿铁', '加入炼乳的拿铁，人气之选！'],
+      iced: ['冰焦糖玛奇朵', '冰爽提神，焦糖点缀。'],
+      croissant: ['黄油可颂', '每天早晨现烤。'],
+      cookie: ['巧克力曲奇', '外酥内软。'],
+      cheesecake: ['芝士蛋糕', '配莓果酱。'],
+      lemonade: ['薄荷柠檬水', '新鲜柠檬与薄荷。'],
+      water: ['矿泉水', ''],
+    },
+  },
 };
 
 const scale = (price, { factor, step }) => Math.max(step, Math.round((price * factor) / step) * step);

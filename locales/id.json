@@ -80,7 +80,8 @@
     "payFailed": "Halaman pembayaran gagal dibuka. Coba lagi.",
     "paidTitle": "Pembayaran diterima — terima kasih!",
     "payConfirming": "Kami sedang mengonfirmasi pembayaranmu…",
-    "msgPaidOnline": "Dibayar online — pesanan"
+    "msgPaidOnline": "Dibayar online — pesanan",
+    "notFound": "Halaman tidak ditemukan"
   },
   "admin": {
     "save": "Simpan",
@@ -397,6 +398,7 @@
     "cxAutoSent": "Terkirim otomatis lewat WhatsApp ✓",
     "paidOnline": "Dibayar online",
     "wa_confirmed": "Pesanan dikonfirmasi",
-    "wa_ready": "Pesanan siap"
+    "wa_ready": "Pesanan siap",
+    "language": "Bahasa"
   }
 }

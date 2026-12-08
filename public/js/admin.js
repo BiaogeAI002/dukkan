@@ -144,7 +144,7 @@
   }
 
   const langSwitch = () =>
-    `<select class="lang-select" data-act-change="lang" aria-label="Language">${LANGUAGES.map(
+    `<select class="lang-select" data-act-change="lang" aria-label="${esc(T('language'))}">${LANGUAGES.map(
       (l) => `<option value="${esc(l.code)}" ${l.code === lang ? 'selected' : ''}>${esc(l.name)}</option>`
     ).join('')}</select>`;
 
@@ -812,7 +812,7 @@
       <form id="waf">
         <div class="grid2">
           <label class="field"><span>${esc(T('cxPhoneNumberId'))}</span><input name="phoneNumberId" value="${esc(w.phoneNumberId)}" inputmode="numeric" dir="ltr"></label>
-          <label class="field"><span>${esc(T('cxTemplateLang'))}</span><input name="language" value="${esc(w.language || (lang === 'ar' ? 'ar' : 'en'))}" dir="ltr" maxlength="10"><small>ar · en · en_US · es · fr · tr · id · hi · pt_BR</small></label>
+          <label class="field"><span>${esc(T('cxTemplateLang'))}</span><input name="language" value="${esc(w.language || (lang === 'ar' ? 'ar' : lang === 'zh-CN' ? 'zh_CN' : 'en'))}" dir="ltr" maxlength="10"><small>ar · en · en_US · es · fr · tr · id · hi · pt_BR · zh_CN</small></label>
         </div>
         <label class="field"><span>${esc(T('cxAccessToken'))}</span><input name="token" autocomplete="off" spellcheck="false" placeholder="EAAG…" dir="ltr">${w.hasToken ? `<small>${esc(T('tokenSaved').replace('{hint}', w.tokenHint))}</small>` : ''}</label>
         <h4 class="sub-title">${ic('sparkles')}${esc(T('cxAutoMessages'))}</h4>

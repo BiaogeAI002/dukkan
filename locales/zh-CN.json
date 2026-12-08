@@ -80,7 +80,8 @@
     "payFailed": "无法打开支付页面，请重试。",
     "paidTitle": "已收到付款——谢谢！",
     "payConfirming": "正在确认您的付款…",
-    "msgPaidOnline": "在线已付——订单"
+    "msgPaidOnline": "在线已付——订单",
+    "notFound": "页面不存在"
   },
   "admin": {
     "save": "保存",
@@ -208,7 +209,7 @@
     "storeInfo": "店铺信息",
     "tagline": "标语",
     "about": "简介",
-    "logo": "Logo",
+    "logo": "标志",
     "cover": "封面图",
     "brandColor": "品牌色",
     "ordering": "订单与配送",
@@ -341,8 +342,8 @@
     "cxPaymobStep1": "在 Paymob → Settings 中复制 public key、secret key 和 HMAC secret。",
     "cxPaymobStep2": "在 Developers → Payment integrations 中复制需要的 integration ID（卡、钱包…）。",
     "cxRegion": "地区",
-    "cxIntegrationIds": "Integration ID",
-    "cxPublicKey": "Public key",
+    "cxIntegrationIds": "集成 ID",
+    "cxPublicKey": "公钥",
     "cxPaymobCallbackHint": "支付确认会自动发送到这里：",
     "cxTestPayment": "发起测试支付",
     "cxDisconnectConfirm": "断开连接并清除已保存的密钥？",
@@ -354,9 +355,9 @@
     "cxWaStep2": "复制 Phone number ID，并创建一个永久 access token（Business settings → System users）。",
     "cxWaStep3": "在 WhatsApp Manager → Message templates 中，按下面每条模板的名称和文案各创建一条。",
     "cxWaStep4": "Meta 审核通过后，在这里打开对应模板。",
-    "cxPhoneNumberId": "Phone number ID",
+    "cxPhoneNumberId": "电话号码 ID",
     "cxTemplateLang": "模板语言代码",
-    "cxAccessToken": "Access token",
+    "cxAccessToken": "访问令牌",
     "cxAutoMessages": "自动消息",
     "cxTemplatesHint": "WhatsApp 只允许商家用已审核的模板发起会话。请按完全相同文案创建（{{1}}、{{2}}… 会自动填充）。",
     "cxTemplateName": "模板名称",
@@ -397,6 +398,7 @@
     "cxAutoSent": "已通过 WhatsApp 自动发送 ✓",
     "paidOnline": "在线已付",
     "wa_confirmed": "订单已确认",
-    "wa_ready": "订单已备好"
+    "wa_ready": "订单已备好",
+    "language": "语言"
   }
 }

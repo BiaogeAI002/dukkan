@@ -80,7 +80,8 @@
     "payFailed": "Ödeme sayfası açılamadı. Tekrar dene.",
     "paidTitle": "Ödeme alındı — teşekkürler!",
     "payConfirming": "Ödemeni onaylıyoruz…",
-    "msgPaidOnline": "Online ödendi — sipariş"
+    "msgPaidOnline": "Online ödendi — sipariş",
+    "notFound": "Sayfa bulunamadı"
   },
   "admin": {
     "save": "Kaydet",
@@ -397,6 +398,7 @@
     "cxAutoSent": "WhatsApp’tan otomatik gönderildi ✓",
     "paidOnline": "Online ödendi",
     "wa_confirmed": "Sipariş onaylandı",
-    "wa_ready": "Sipariş hazır"
+    "wa_ready": "Sipariş hazır",
+    "language": "Dil"
   }
 }

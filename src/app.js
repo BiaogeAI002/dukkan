@@ -218,8 +218,8 @@ function createApp({ dataDir, setupCode, demo = null, quiet = false, branding = 
   const tx = () => strings(store.settings.lang);
   const firstName = (n) => String(n || '').trim().split(/\s+/)[0] || '';
   const WA_KINDS = [
-    { key: 'confirmed', defaultName: 'dukkan_confirmed', params: ['name', 'order', 'total', 'shop'], sample: { en: 'Hi {{1}}! Your order #{{2}} ({{3}}) is confirmed and being prepared. Thank you for ordering from {{4}} 🙏', ar: 'أهلًا يا {{1}}! طلبك رقم {{2}} ({{3}}) اتأكد وبيتجهز. شكرًا إنك طلبت من {{4}} 🙏' } },
-    { key: 'ready', defaultName: 'dukkan_ready', params: ['name', 'order', 'shop'], sample: { en: 'Hi {{1}}, your order #{{2}} from {{3}} is ready 🎉', ar: 'أهلًا يا {{1}}، طلبك رقم {{2}} من {{3}} جاهز 🎉' } },
+    { key: 'confirmed', defaultName: 'dukkan_confirmed', params: ['name', 'order', 'total', 'shop'], sample: { en: 'Hi {{1}}! Your order #{{2}} ({{3}}) is confirmed and being prepared. Thank you for ordering from {{4}} 🙏', ar: 'أهلًا يا {{1}}! طلبك رقم {{2}} ({{3}}) اتأكد وبيتجهز. شكرًا إنك طلبت من {{4}} 🙏', 'zh-CN': '你好 {{1}}！您的订单 #{{2}}（{{3}}）已确认，正在准备中。感谢您在 {{4}} 下单 🙏' } },
+    { key: 'ready', defaultName: 'dukkan_ready', params: ['name', 'order', 'shop'], sample: { en: 'Hi {{1}}, your order #{{2}} from {{3}} is ready 🎉', ar: 'أهلًا يا {{1}}، طلبك رقم {{2}} من {{3}} جاهز 🎉', 'zh-CN': '你好 {{1}}，您在 {{3}} 的订单 #{{2}} 已备好 🎉' } },
   ];
   const autoWa = (kind) => {
     const c = wa.cfgOf(store);
@@ -661,11 +661,24 @@ function createApp({ dataDir, setupCode, demo = null, quiet = false, branding = 
   app.get('/admin/receipt/:id', (req, res) => {
     if (!auth.isAuthenticated(req, store.db)) return res.redirect('/admin');
     const order = store.orders.find((o) => o.id === req.params.id);
-    if (!order) return res.status(404).type('text').send('Not found');
+    if (!order) return res.status(404).type('text').send(strings(pickLang(req)).notFound);
     res.type('html').send(renderReceipt({ settings: store.settings, order, lang: store.settings.lang }));
   });
 
-  app.use((req, res) => res.status(404).type('text').send('Not found'));
+  // Unknown paths answer in the visitor's language: API paths get JSON, pages get a
+  // short message with a link back to the storefront or the admin.
+  app.use((req, res) => {
+    const lang = pickLang(req);
+    const t = strings(lang);
+    if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'not_found', message: t.notFound });
+    const adminArea = req.path === '/admin' || req.path.startsWith('/admin/');
+    const back = adminArea ? { href: '/admin', label: adminStrings(lang).home } : { href: '/', label: t.backToMenu };
+    res.status(404).type('html').send(
+      `<!doctype html><html lang="${lang}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${t.notFound}</title></head>` +
+        `<body style="font-family:system-ui,sans-serif;max-width:32rem;margin:10vh auto;padding:0 1rem;text-align:center"><h1 style="font-size:1.4rem">${t.notFound}</h1>` +
+        `<p><a href="${back.href}">${back.label}</a></p></body></html>`
+    );
+  });
 
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
